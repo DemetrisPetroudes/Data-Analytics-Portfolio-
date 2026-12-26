@@ -5,7 +5,7 @@ performed, optimise it, simulate its future and replay it through past crises.
 
 **Live demo:** https://huggingface.co/spaces/dpetro05/Frontier
 
-![Frontier, the efficient frontier view](docs/performance.png)  ![Frontier, the efficient frontier view](docs/optimise.png)  
+![Frontier, the efficient frontier view](docs/frontier-demo.gif)
 
 ## What it does
 
