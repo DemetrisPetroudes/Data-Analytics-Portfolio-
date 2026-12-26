@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frontier | S&P 500 portfolio analytics</title>
+<meta name="description" content="Build a portfolio of S&P 500 large caps, optimise it, simulate it and replay it through past crises.">
+<meta name="theme-color" content="#07363F">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/static/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/styles.css">
+<script type="module" src="/static/js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#view">Skip to analysis</a>
+
+<header class="top">
+  <a class="brand" href="#performance">
+    <svg viewBox="0 0 28 28" width="26" height="26" aria-hidden="true"><path d="M5 24C5 12 12 5 25 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="10.4" cy="11.4" r="4" fill="var(--mine)"/></svg>
+    Frontier
+  </a>
+  <nav class="views" aria-label="Analysis">
+    <a href="#performance">Performance</a>
+    <a href="#optimise">Optimise</a>
+    <a href="#forecast">Forecast</a>
+    <a href="#stress">Stress test</a>
+  </nav>
+  <div class="top-end">
+    <span class="asof" id="asof"></span>
+    <button class="btn ghost" id="reload" hidden>Reload prices</button>
+    <button class="btn ghost" id="open-guide">Guide</button>
+  </div>
+</header>
+
+<button class="panel-toggle" id="panel-toggle" aria-expanded="false" aria-controls="panel">
+  <span id="panel-toggle-text">Portfolio</span><span class="chev" aria-hidden="true"></span>
+</button>
+
+<div class="shell">
+  <aside class="panel" id="panel" aria-label="Portfolio">
+    <div class="panel-head">
+      <h2>Portfolio</h2>
+      <button class="btn small" id="copy-link">Copy link</button>
+    </div>
+
+    <label class="field value-field"><span>Amount invested</span>
+      <span class="money"><span aria-hidden="true">$</span><input id="total" type="text" inputmode="decimal" autocomplete="off"></span>
+    </label>
+
+    <div class="combo">
+      <label for="add">Add a holding</label>
+      <input id="add" type="text" role="combobox" aria-expanded="false" aria-controls="add-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Ticker or company">
+      <ul id="add-list" role="listbox" aria-label="Matching companies" hidden></ul>
+    </div>
+
+    <div class="sum" id="sum"></div>
+    <ul class="holdings" id="holdings"></ul>
+    <div class="panel-foot">
+      <button class="btn small" id="sample">Load sample</button>
+      <button class="btn small" id="clear">Clear all</button>
+    </div>
+  </aside>
+
+  <main id="view" tabindex="-1"></main>
+</div>
+
+<div class="tip" id="tip" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="guide" aria-labelledby="guide-title">
+  <div class="guide-head"><h2 id="guide-title"></h2><button class="btn icon" id="guide-close" aria-label="Close guide"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  <div class="guide-body" id="guide-body" tabindex="0"></div>
+  <div class="guide-foot"><span id="guide-progress"></span><button class="btn" id="guide-back">Back</button><button class="btn primary" id="guide-next">Next</button></div>
+</dialog>
+<noscript>Frontier needs JavaScript to draw its charts.</noscript>
+</body>
+</html>

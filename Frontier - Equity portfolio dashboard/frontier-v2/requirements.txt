@@ -1,0 +1,14 @@
+# Pinned to the versions the tests were run against, so a rebuild cannot change behaviour.
+fastapi==0.168.1
+uvicorn==0.58.0
+pandas==3.1.2
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.9.1
+arch==9.0.0
+pyarrow==26.0.1
+tzdata==2026.6
+
+# Left open on purpose: Yahoo changes its site and these need upgrading to keep up.
+yfinance>=1.8.0
+curl_cffi>=0.17
