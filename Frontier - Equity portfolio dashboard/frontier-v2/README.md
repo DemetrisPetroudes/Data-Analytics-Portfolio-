@@ -3,9 +3,9 @@
 Portfolio analytics for S&P 500 large caps. Build a portfolio, see how it would have
 performed, optimise it, simulate its future and replay it through past crises.
 
-**Live demo:** add your Hugging Face Space link here
+**Live demo:** https://huggingface.co/spaces/dpetro05/Frontier
 
-![Frontier, the efficient frontier view](docs/optimise.png)
+![Frontier, the efficient frontier view](docs/performance.png)  ![Frontier, the efficient frontier view](docs/optimise.png)  
 
 ## What it does
 
